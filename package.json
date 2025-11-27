@@ -1,0 +1,62 @@
+{
+  "name": "video-trimmer",
+  "main": "dist/main/main.cjs",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev:renderer": "vite",
+    "build:main": "bun scripts/build-electron.ts",
+    "dev:electron": "bun run build:main && wait-on http://localhost:5173 && bunx electron .",
+    "dev": "concurrently \"bun run dev:renderer\" \"bun run dev:electron\"",
+    "build:renderer": "vite build",
+    "build": "bun run build:main && bun run build:renderer && electron-builder",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.22",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.4",
+    "electron-builder": "^26.0.12",
+    "tailwindcss": "^4.1.17",
+    "vite": "^7.2.4",
+    "wait-on": "^9.0.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "build": {
+    "appId": "com.example.videotrimmer",
+    "files": [
+      "dist/**/*",
+      "src/main/**",
+      "src/preload/**",
+      "ffmpeg/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "ffmpeg",
+        "to": "ffmpeg",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}
