@@ -14,5 +14,6 @@ export default defineConfig({
             '@': path.resolve(__dirname, 'src/renderer')
         }
     },
-    server: { port: 5173, strictPort: true }
+    server: { port: 5173, strictPort: true },
+    base: './'
 });

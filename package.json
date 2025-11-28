@@ -1,5 +1,8 @@
 {
   "name": "video-trimmer",
+  "version": "1.0.0",
+  "description": "A simple and fast video trimmer application.",
+  "author": "User",
   "main": "dist/main/main.cjs",
   "type": "module",
   "private": true,

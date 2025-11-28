@@ -6,11 +6,7 @@ import fs from 'fs/promises';
 let mainWindow: BrowserWindow | null = null;
 
 function getFfmpegBase() {
-    if (app.isPackaged) {
-        return path.join(process.resourcesPath, 'ffmpeg', 'win64');
-    } else {
-        return path.join(__dirname, '..', '..', 'ffmpeg', 'win64');
-    }
+    return path.join(app.getAppPath(), 'ffmpeg', 'win64');
 }
 function ffmpegExe() { return path.join(getFfmpegBase(), 'ffmpeg.exe'); }
 function ffprobeExe() { return path.join(getFfmpegBase(), 'ffprobe.exe'); }
@@ -26,8 +22,11 @@ function createWindow() {
         }
     });
 
-    if (!app.isPackaged) mainWindow.loadURL('http://localhost:5173');
-    else mainWindow.loadFile(path.join(__dirname, '..', '..', 'renderer', 'index.html'));
+    if (!app.isPackaged) {
+        mainWindow.loadURL('http://localhost:5173');
+    } else {
+        mainWindow.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+    }
 }
 
 app.whenReady().then(createWindow);
